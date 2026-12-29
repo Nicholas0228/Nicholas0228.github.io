@@ -1,0 +1,87 @@
+/* One text size, one color, one column. Text and figures have the same width. */
+:root { color-scheme: light; --ink: #111; --gray: #c9c9c9; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 19px/1.65 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+
+main { display: grid; grid-template-columns: minmax(20px, 1fr) minmax(0, 720px) minmax(20px, 1fr); padding: clamp(40px, 9vw, 96px) 0 clamp(72px, 12vw, 140px); }
+main > * { grid-column: 2; }
+
+h1 { font-size: clamp(36px, 7vw, 47px); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; margin: 0 0 28px; }
+h2 { font-size: clamp(26px, 4.4vw, 32px); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; margin: 72px 0 18px; }
+p { margin: 0 0 20px; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+figure { margin: 20px 0 44px; }
+img, canvas, svg { display: block; width: 100%; height: auto; }
+figure p { margin: 0 0 8px; }
+figcaption { margin-top: 10px; text-align: center; }
+pre { margin: 4px 0 12px; overflow-x: auto; font: 17px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+code { font: inherit; }
+#bibtex { white-space: pre-wrap; }
+#bibtex span { word-break: break-all; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.two p { text-align: center; }
+#flat, #bent { aspect-ratio: 1; }
+#bent { cursor: grab; touch-action: pan-y; }
+#bent.held { cursor: grabbing; }
+#ten { aspect-ratio: 10 / 3; }
+
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.three p { text-align: center; }
+
+.errors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.errors p { text-align: center; }
+
+/* Ladder: every step has half as many images, twice as large. The phone shows the left half of each row. */
+.ladder { display: grid; gap: 22px; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0 32px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+th, td { padding: 11px 0 11px 16px; border-bottom: 1px solid #ddd; font-weight: 400; text-align: right; }
+th:first-child { padding-left: 0; text-align: left; }
+thead th { border-bottom: 2px solid var(--ink); font-weight: 700; }
+thead th:not(:first-child) { width: 108px; }
+td:nth-child(2) { font-weight: 700; }
+tbody tr:last-child > * { border-top: 2px solid var(--ink); border-bottom: 0; }
+
+.steps div { display: grid; grid-template-columns: 278fr repeat(4, 184fr); column-gap: 1.828%; align-items: end; text-align: center; line-height: 1.25; margin-bottom: 10px; }
+.log p:not(:first-child) { margin-top: 22px; }
+.refine strong { font-weight: 700; }
+.refine img { margin-bottom: 18px; }
+
+button { display: block; margin: 20px auto 0; min-height: 48px; padding: 8px 22px; font: inherit; font-weight: 600; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 14px; cursor: pointer; }
+button:hover { background: var(--ink); color: #fff; }
+.slide { display: grid; grid-template-columns: auto minmax(0, 420px) auto; justify-content: center; align-items: center; gap: 16px; margin-top: 12px; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--ink); }
+input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12.5px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+:focus-visible { outline: 3px solid #2f6fed; outline-offset: 4px; border-radius: 6px; }
+
+.bars { display: grid; gap: 12px; }
+.bars div { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 16px; align-items: center; line-height: 1.3; }
+.bars b { display: flex; align-items: center; gap: 12px; font-weight: 400; }
+.bars i { height: 22px; background: var(--gray); }
+.bars .ours { font-weight: 700; }
+.bars .ours b { font-weight: 700; }
+.bars .ours i { background: var(--ink); }
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .two { gap: 12px; }
+  figure.two { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .three { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .three img { aspect-ratio: 536 / 212; object-fit: cover; object-position: top; }
+  .ladder img { aspect-ratio: 712 / 75; object-fit: cover; object-position: left; }
+  .ladder div:nth-child(2) img { aspect-ratio: 712 / 166; }
+  .ladder div:nth-child(3) img { aspect-ratio: 712 / 348; }
+  .ladder div:nth-child(4) img { aspect-ratio: auto; }
+  th, td { padding-left: 10px; }
+  thead th:not(:first-child) { width: auto; }
+  .steps div { font-size: 15px; }
+  .bars { gap: 14px; }
+  .bars div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  pre { font-size: 14.5px; }
+}

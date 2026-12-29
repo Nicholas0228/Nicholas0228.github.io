@@ -1,0 +1,299 @@
+---
+layout: none
+title: "Coding Agents Are Capable Generative Models"
+date: 2026-12-29
+permalink: /blog/coding-agents/
+blog: true
+excerpt: "You don't need a neural net to generate images. A coding agent wrote a program that does it in one pass, without gradient descent and without diffusion."
+tags:
+  - image generation
+  - coding agents
+  - generative modeling
+author_profile: false
+read_time: false
+share: false
+comments: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coding Agents Are Capable Generative Models</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="You don't need a neural net to generate images. A coding agent wrote a program that does it in one pass, without gradient descent and without diffusion.">
+<meta name="author" content="Xiaoyu Wu, Yifei Wang, Chen Wei, Niloofar Mireshghallah">
+<link rel="canonical" href="https://nicholas0228.github.io/blog/coding-agents/">
+<link rel="icon" href="/images/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coding Agents Are Capable Generative Models">
+<meta property="og:description" content="You don't need a neural net to generate images. A coding agent wrote a program that does it in one pass, without gradient descent and without diffusion.">
+<meta property="og:url" content="https://nicholas0228.github.io/blog/coding-agents/">
+<meta property="og:image" content="https://nicholas0228.github.io/blog/coding-agents/img/cartoon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="603">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coding Agents Are Capable Generative Models">
+<meta name="twitter:description" content="You don't need a neural net to generate images. A coding agent wrote a program that does it in one pass, without gradient descent and without diffusion.">
+<meta name="twitter:image" content="https://nicholas0228.github.io/blog/coding-agents/img/cartoon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css?v={{ site.time | date: '%s' }}">
+<style>.site { display: flex; justify-content: space-between; margin-bottom: clamp(36px, 7vw, 64px); } main { padding-top: 28px; }</style>
+</head>
+<body>
+<main>
+
+<nav class="site"><a href="/blog/">&larr; Blog</a><a href="/">Xiaoyu Wu</a></nav>
+
+<h1>Coding Agents Are Capable Generative Models</h1>
+
+<p><a href="https://nicholas0228.github.io/">Xiaoyu Wu</a>*, <a href="https://a-little-hoof.github.io/">Yifei Wang</a>*, <a href="https://weichen582.github.io/">Chen Wei</a>, <a href="https://mireshghallah.github.io/">Niloofar Mireshghallah</a><br>* Equal contribution</p>
+
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/">Jiayi Weng</a> showed that you don't need a neural net to classify images. You don't need one to generate them either.</p>
+
+<figure><img src="img/cartoon.png" width="1200" height="603" alt="Cartoon. DDPM, a tired square full of noise, climbs a staircase of 100 steps. A smiling piece of code with a beret paints a bird in one pass.">
+<figcaption>Image adapted from <a href="https://trinkle23897.github.io/beating-neural-nets/">Jiayi Weng's blog</a>.</figcaption></figure>
+
+<p>To classify is to go from an image to a word. To generate is to go the other way: the program has to come up with every pixel of an image that did not exist before. This sounds like the last thing that you would write as code.</p>
+
+<p>But it works. Instead of training a neural net, we let a coding agent write the program. We gave the training images of CIFAR-10 to OpenAI's GPT-6.3 Astra. It reasons about the data distribution and writes a program that generates new images. There is no neural net inside, no gradient descent and no diffusion. One pass beats 100 steps of DDPM: FID 17.2 against 19.1, where lower is better.</p>
+
+<p>These are the first images that came out of the program.</p>
+
+<figure><picture>
+<source media="(max-width: 520px)" srcset="img/wall_small.webp" width="732" height="916">
+<img src="img/wall_medium.webp" width="1468" height="916" alt="A wall of small generated images: trucks, deer, ships, cats, planes, horses, birds, frogs, cars and dogs.">
+</picture></figure>
+
+<h2 id="generation">What is generation?</h2>
+
+<p>Ask ten people to write a 7. You get ten different drawings, and every one is a 7.</p>
+
+<figure><img src="img/sevens.png" width="1680" height="168" alt="Ten handwritten sevens. One is narrow, one has a round corner, one has a line through the middle, one leans to the right, one is very thick."></figure>
+
+<p>Some things stay the same: a bar on top and a long stroke down. Other things change: one 7 leans to the right, one is narrow, one has a round corner.</p>
+
+<p>This is how we understand generation: keep what stays the same, and choose the changes at random. So a generator has to know two things: what stays the same, and how the rest can change.</p>
+
+<p>A neural net learns both from data and hides them in millions of weights. Diffusion starts from pure noise, so it usually needs many steps to get back to an image.</p>
+
+<p>But if you know what stays the same, you can start from there, and one step is enough. And if you can describe the changes, you can write them down as code.</p>
+
+<h2 id="digits">A digit is a shape that bends</h2>
+
+<p>We start with MNIST, a set of handwritten digits. Here is how Astra's program generates a digit: it takes an average digit and bends it at random.</p>
+
+<p>On the left is the average of <span id="count">114 handwritten 7s</span>. On the right, the same digit is printed on a rubber sheet. Pull it, and you get a new digit.</p>
+
+<figure>
+<div class="two">
+<div><p>average</p><canvas id="flat" role="img" aria-label="The average digit on a flat sheet with straight grid lines"></canvas></div>
+<div><p>new digit</p><canvas id="bent" role="img" aria-label="The same digit on a bent sheet. Drag it to bend the digit."></canvas></div>
+</div>
+<button id="another" type="button">Another digit</button>
+</figure>
+
+<p>Which bends look like handwriting? The program measures this. It finds the bend between the average and every real digit in the group, and keeps the 16 strongest patterns. After that, a new bend is just 16 random numbers.</p>
+
+<p>All of these digits come from the average above. Move the slider to the left to take the changes away.</p>
+
+<figure>
+<canvas id="same" role="img" aria-label="Many digits that come from one average"></canvas>
+<div class="slide"><label for="change">same</label><input id="change" type="range" min="0" max="100" value="100" aria-label="Strength of the changes in the digits"><span>different</span></div>
+</figure>
+
+<p>The program has 302 averages, about 30 for each digit. It picks one, bends it and adds the ink:</p>
+
+<pre><code>shape = pick(averages)
+bend  = patterns[shape] @ normal(16)
+digit = ink(warp(shape, bend))</code></pre>
+
+<figure><canvas id="ten" role="img" aria-label="Three new examples of each digit from 0 to 9"></canvas></figure>
+
+<p>FID compares generated images with real ones, and lower is better. On MNIST, one pass of this program beats a small diffusion network with 1,000 steps: FID 12.2 against 15.0.</p>
+
+<h2 id="images">The same idea with real images</h2>
+
+<p>CIFAR-10 has small color images of planes, cars, birds, cats, deer, dogs, frogs, horses, ships and trucks. Here much more can change: the position, the shape, the light, the color and the background.</p>
+
+<p>The idea stays the same. Take 16 similar images, line them up and average them. Five of them count most, which keeps the average sharp. Then bend the average, change its light and color, and repair the fine detail.</p>
+
+<figure class="steps">
+<div><span>training images</span><span>average</span><span>bend</span><span>light, color</span><span>detail</span></div>
+<img src="img/steps.webp" width="1094" height="796" alt="Four rows: a car, a horse, a bird and a ship. Each row shows 16 training images, their average, and the new image after bending, after new light and color, and after the detail is repaired.">
+</figure>
+
+<p>The program keeps 9,000 averages, and tables that say how real images move, bend and change their color. All of this takes 15 MB. Below, each row comes from one average.</p>
+
+<figure>
+<canvas id="rows" role="img" aria-label="Three rows of new images: horses, red cars and birds. Each row comes from one average."></canvas>
+<div class="slide"><label for="change2">same</label><input id="change2" type="range" min="0" max="100" value="100" aria-label="Strength of the changes in the images"><span>different</span></div>
+</figure>
+
+<h2 id="agents">How an agent finds the program</h2>
+
+<p>An agent works like a researcher. It looks at the images, makes a guess, writes the code, runs a test, and then keeps the change or drops it.</p>
+
+<p>Diffusion starts from noise and refines the image. An agent starts from a weak program and refines the program. Here is DDPM next to the first hour of one Astra agent.</p>
+
+<figure class="two refine">
+<div>
+<p><strong>DDPM refines the image</strong></p>
+<p>Pure noise</p>
+<img src="img/ddpm_step1.webp" width="676" height="132" alt="Five squares of colored noise.">
+<p>After 70 steps</p>
+<img src="img/ddpm_step2.webp" width="676" height="132" alt="Five squares of noise with a first hint of light and dark.">
+<p>After 80 steps</p>
+<img src="img/ddpm_step3.webp" width="676" height="132" alt="Noisy images with large shapes.">
+<p>After 90 steps</p>
+<img src="img/ddpm_step4.webp" width="676" height="132" alt="Images with a little noise.">
+<p>After 100 steps</p>
+<img src="img/ddpm_step5.webp" width="676" height="132" alt="Five clear images.">
+</div>
+<div>
+<p><strong>Astra refines the program</strong></p>
+<p>Average, then diffusion</p>
+<img src="img/agent_step1.webp" width="676" height="132" alt="Five noisy images: a car, a ship, a bird, a rider and a truck.">
+<p>Diffusion removed</p>
+<img src="img/agent_step2.webp" width="676" height="132" alt="The same five images without noise, but blurred.">
+<p>Images lined up</p>
+<img src="img/agent_step3.webp" width="676" height="132" alt="The same five images with clear outlines.">
+<p>Detail repaired</p>
+<img src="img/agent_step4.webp" width="676" height="132" alt="The same five images with sharper edges.">
+<p>After one hour</p>
+<img src="img/agent_step5.webp" width="676" height="132" alt="A red car, a ship, a bird, a horse and a truck, all clear.">
+</div>
+</figure>
+
+<p>Both end with clear images. But DDPM needs its 100 steps again for every new image. The agent takes its steps once, while it writes the program. After that, one pass is enough.</p>
+
+<p>The first version of this agent still used diffusion. The second one did not, and the agent wrote in its log: “Removing diffusion is clearly better.” Then it looked at the blurred images and wrote: “Details like wheels and faces are hard to see, but the large shapes are already too strong. I assume that the edges in a group do not line up.” So it lined them up.</p>
+
+<p>We ran 29 agents for 18 hours. After each round, the best ideas went to the next agents, and Claude joined the best parts into one program. After 14 hours, the best FID was 16.3.</p>
+
+<p>Then we looked inside that program and found a loophole. The agents had lined up all 16 images to one of them, so the average still showed that one image. Here are ten averages from that program. Below each one are the two training images that are most similar to it. The first of the two is almost the average itself.</p>
+
+<figure><img src="img/copies.webp" width="1356" height="416" alt="Ten averages in the top row, two rows of training images below. The first training image is almost the same as the average. The second one shows something else."></figure>
+
+<p>This is storage, and we want generation. What stays the same has to belong to the whole group, so we made this a rule. Here are ten averages from the final program. Now each one is a mix of many images.</p>
+
+<figure><img src="img/averages.webp" width="1356" height="416" alt="Ten averages in the top row, two rows of training images below. Each average looks a little like both training images and is a copy of neither."></figure>
+
+<p>With the new rule, the FID first went up to 20.5. Three and a half hours later it was down to 17.4. The chart names the key steps.</p>
+
+<figure><svg id="search" role="img" aria-label="Chart of the best FID over 18 hours. First averages: 50. Sharper averages: 29.6. Shapes that fit the class: 26.9. Colors that fit the image: 24.6. Best programs merged: 21.6. Larger program, after 12 hours: 19.2. After 14 hours it is 16.3, but with hidden copies. With the new rule it starts again at 20.5. Better groups: 18.2. The end is 17.4, below the line of DDPM with 100 steps."></svg></figure>
+
+<h2 id="diffusion">One pass against 100 steps</h2>
+
+<p>We tested the final program once, on 5,000 images that the agents had never seen.</p>
+
+<figure class="two">
+<div><p>Ours: one pass, FID 17.2</p><img src="img/ours.webp" width="732" height="640" alt="56 images from our program"></div>
+<div><p>DDPM: 100 steps, FID 19.1</p><img src="img/ddpm.webp" width="732" height="640" alt="56 images from DDPM"></div>
+</figure>
+
+<p>One pass is also fast. On one CPU core, our program needs 0.03 seconds for an image. DDPM needs 11 seconds for its 100 steps, about 400 times as long.</p>
+
+<p>With only 5,000 images, even real images get 10.2. The same DDPM network gets 14.5 with the DDIM sampler, and newer networks come close to real images.</p>
+
+<figure id="bars" class="bars"></figure>
+
+<p>Another score, DINOv2 coverage, prefers DDPM: 87% against 74%. Copies are rare in both: 1 of our 5,000 images is almost the same as a training image. For DDPM it is 12.</p>
+
+<p>Would diffusion make our program better? One agent tried it. Its program started from pure noise and removed the noise in 12 steps, without a neural net. The FID was 19.6. A one-pass program of the same size got 19.5.</p>
+
+<h2 id="models">Which agent can do this?</h2>
+
+<p>The better the coding agent, the better its reasoning, and the better the image generator.</p>
+
+<p>We gave the same task, with the new rule from the start, to three OpenAI models: Astra, the strongest one, Sol, the everyday model, and Luna, the small one. Each model got four sessions of 75 minutes, with a different start idea in each session. The table shows the FID of the finished programs.</p>
+
+<table>
+<thead><tr><th scope="col">Start idea</th><th scope="col">Astra</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">Object and background</th><td>50.5</td><td>88.1</td><td>120.2</td></tr>
+<tr><th scope="row">From coarse to fine</th><td>43.6</td><td>79.1</td><td>120.0</td></tr>
+<tr><th scope="row">From noise, step by step</th><td>38.3</td><td>72.6</td><td>122.8</td></tr>
+<tr><th scope="row">From shared parts</th><td>40.8</td><td>99.8</td><td>138.9</td></tr>
+<tr><th scope="row">Median</th><td>42.2</td><td>83.6</td><td>121.5</td></tr>
+</tbody>
+</table>
+
+<p>Astra was best with every start idea. It did not win by testing more: after ten tests it was already better than Sol and Luna at the end. Our final program has a lower FID, 17.2, but it took 29 agents and 18 hours. Here every agent worked alone.</p>
+
+<p>These are the first images from the best program of each model.</p>
+
+<figure class="three">
+<div><p>Astra: FID 38.3</p><img src="img/agent_astra.webp" width="536" height="536" alt="25 images with clear horses, cars, ships and dogs."></div>
+<div><p>Sol: FID 72.6</p><img src="img/agent_sol.webp" width="536" height="536" alt="25 images. Some cars and horses can be seen, many images are unclear."></div>
+<div><p>Luna: FID 120.0</p><img src="img/agent_luna.webp" width="536" height="536" alt="25 images. All of them are spots of color without a clear object."></div>
+</figure>
+
+<p>All three models put similar images into groups, and they did this almost equally well: when we put their way of comparing images into the same test program, the FID was 76, 78 and 76. The difference is what they did next.</p>
+
+<p>Astra came to the recipe from above with all four start ideas: line the images up, average them, change the average at random, and repair the detail.</p>
+
+<p>Sol lined the images up too, but it also added random patterns to every average.</p>
+
+<p>Luna had the idea to line the images up in two sessions. But it only moved the objects to the center, saw no gain, and dropped the idea.</p>
+
+<p>So the ideas were often the same. Astra was better at making them work.</p>
+
+<h2 id="larger">Can it make larger images?</h2>
+
+<p>CIFAR-10 images are tiny: 32 × 32 pixels. So we tried 64 × 64 pixels, with 100 classes of ImageNet. Astra agents wrote the programs again. Claude joined the best parts and added one idea: crop each image so that it fits its group better.</p>
+
+<p>The idea is still the same: take 16 similar images, line them up, average them, and change the average at random. After the first round of agents, the FID was 50.4. Seven hours after the start, it is 32.8. In this test, real images get 11.5.</p>
+
+<p>These images come from the best program so far. We chose them from 5,000 images.</p>
+
+<figure><picture>
+<source media="(max-width: 520px)" srcset="img/size64_small.webp" width="734" height="1106">
+<img src="img/size64.webp" width="1464" height="728" alt="32 chosen images with 64 × 64 pixels, among them a parrot, a horse, a burger, a koala, a red car, a geyser, a dog, a starfish and a red panda.">
+</picture></figure>
+
+<p>Then we made the images larger, step by step. We gave the same program training images of eight classes and changed only the size: 64 × 64, 128 × 128 and 256 × 256 pixels. The first row below is CIFAR-10. The other rows show the same images at three sizes, because we also kept the random numbers. We chose all of these images.</p>
+
+<figure class="ladder">
+<div><p>32 × 32</p><img src="img/ladder32.webp" width="1440" height="75" alt="16 images from the CIFAR-10 program, among them a horse, a car, a frog, a ship, a plane, a cat, a rooster and a deer."></div>
+<div><p>64 × 64</p><img src="img/ladder64.webp" width="1440" height="166" alt="Eight images: a meerkat, a burger, a parrot, a red car, a jellyfish, a minibus, another burger and a silver car."></div>
+<div><p>128 × 128</p><img src="img/ladder128.webp" width="1440" height="348" alt="The meerkat, the burger, the parrot and the red car again, with more detail."></div>
+<div><p>256 × 256</p><picture><source media="(max-width: 600px)" srcset="img/ladder256_small.webp" width="712" height="1440"><img src="img/ladder256.webp" width="1440" height="712" alt="The meerkat and the burger again. The fur and the sesame seeds are clear."></picture></div>
+</figure>
+
+<p>At 256 × 256, you can see the fur and the sesame seeds. But this is only a first trial, and many images have errors like these.</p>
+
+<figure class="errors">
+<div><p>Two burgers</p><img src="img/error1.webp" width="460" height="460" alt="The left half of one burger and the right half of another burger. The halves do not fit."></div>
+<div><p>Three wheels</p><img src="img/error2.webp" width="460" height="460" alt="A car with double lines and three wheels in a row."></div>
+<div><p>Two halves</p><img src="img/error3.webp" width="460" height="460" alt="Two jellyfish. The water is dark in the left half and light in the right half."></div>
+</figure>
+
+<p>The program joins parts of two averages, and the parts do not always fit. Lines appear twice when the 16 images do not have the same shape. And sometimes you can still read a word from a single training image, because four of the 16 images count most. A large average also needs more space: 16 times as much as at 64 × 64.</p>
+
+<p>Why do we think that it will work? Where the images agree, the average stays sharp at every size. You can see it in the meerkat and the burger. And an agent can test ideas quickly: at 256 × 256, the program learned the eight classes in less than two minutes, without a GPU, and it makes an image in one to two seconds on one CPU core. At 64 × 64, the programs are still getting better: FID 50.4, 43.8, 37.0, 35.5 and now 32.8.</p>
+
+<h2 id="end">What we learned</h2>
+
+<p>Making images looked like the one job that needs a neural net. We now think that it needs a way to represent knowledge: what stays the same, and what can change. A neural net trained by gradient descent is one way to represent it. Code written by an agent that looks, guesses and tests is another way, and you can read what it found.</p>
+
+<h2 id="citation">Citation</h2>
+
+<pre id="bibtex">@misc{wu2026coding,
+  title = {Coding Agents Are Capable
+    Generative Models},
+  author = {Wu, Xiaoyu and Wang, Yifei
+    and Wei, Chen
+    and Mireshghallah, Niloofar},
+  year = {2026},
+  url = {<span>https://nicholas0228.github.io/blog/coding-agents/</span>},
+  note = {Blog post}
+}</pre>
+<button type="button" id="copy">Copy</button>
+
+</main>
+<script src="figures.js?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
