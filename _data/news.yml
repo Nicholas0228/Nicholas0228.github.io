@@ -1,5 +1,12 @@
 # Newest updates first. Use year-only dates when the announcement month is unknown.
 # Historical announcements are preserved from the site's Git history.
+- date: "2026-12-29"
+  label: "Dec 2026"
+  new: true
+  text: >-
+    New blog: <a href="/blog/coding-agents/">Coding Agents Are Capable Generative Models</a>.
+    You don't even need a neural net to generate images.
+
 - date: "2026-11-17"
   label: "Nov 2026"
   new: true
