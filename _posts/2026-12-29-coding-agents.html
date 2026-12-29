@@ -55,7 +55,7 @@ comments: false
 
 <p><a href="https://trinkle23897.github.io/beating-neural-nets/">Jiayi Weng</a> showed that you don't need a neural net to classify images. You don't need one to generate them either.</p>
 
-<figure><img src="img/cartoon.png" width="1200" height="603" alt="Cartoon. DDPM, a tired square full of noise, climbs a staircase of 100 steps. A smiling piece of code with a beret paints a bird in one pass.">
+<figure><img src="img/cartoon.png?v=18d4a053" width="1200" height="603" alt="Cartoon. DDPM, a tired square full of noise, climbs a staircase of 100 steps. A smiling piece of code with a beret paints a bird in one pass.">
 <figcaption>Image adapted from <a href="https://trinkle23897.github.io/beating-neural-nets/">Jiayi Weng's blog</a>.</figcaption></figure>
 
 <p>To classify is to go from an image to a word. To generate is to go the other way: the program has to come up with every pixel of an image that did not exist before. This sounds like the last thing that you would write as code.</p>
@@ -65,15 +65,15 @@ comments: false
 <p>These are the first images that came out of the program.</p>
 
 <figure><picture>
-<source media="(max-width: 520px)" srcset="img/wall_small.webp" width="732" height="916">
-<img src="img/wall_medium.webp" width="1468" height="916" alt="A wall of small generated images: trucks, deer, ships, cats, planes, horses, birds, frogs, cars and dogs.">
+<source media="(max-width: 520px)" srcset="img/wall_small.webp?v=390743c5" width="732" height="916">
+<img src="img/wall_medium.webp?v=f703068e" width="1468" height="916" alt="A wall of small generated images: trucks, deer, ships, cats, planes, horses, birds, frogs, cars and dogs.">
 </picture></figure>
 
 <h2 id="generation">What is generation?</h2>
 
 <p>Ask ten people to write a 7. You get ten different drawings, and every one is a 7.</p>
 
-<figure><img src="img/sevens.png" width="1680" height="168" alt="Ten handwritten sevens. One is narrow, one has a round corner, one has a line through the middle, one leans to the right, one is very thick."></figure>
+<figure><img src="img/sevens.png?v=d132ecef" width="1680" height="168" alt="Ten handwritten sevens. One is narrow, one has a round corner, one has a line through the middle, one leans to the right, one is very thick."></figure>
 
 <p>Some things stay the same: a bar on top and a long stroke down. Other things change: one 7 leans to the right, one is narrow, one has a round corner.</p>
 
@@ -124,7 +124,7 @@ digit = ink(warp(shape, bend))</code></pre>
 
 <figure class="steps">
 <div><span>training images</span><span>average</span><span>bend</span><span>light, color</span><span>detail</span></div>
-<img src="img/steps.webp" width="1094" height="796" alt="Four rows: a car, a horse, a bird and a ship. Each row shows 16 training images, their average, and the new image after bending, after new light and color, and after the detail is repaired.">
+<img src="img/steps.webp?v=70b65020" width="1094" height="796" alt="Four rows: a car, a horse, a bird and a ship. Each row shows 16 training images, their average, and the new image after bending, after new light and color, and after the detail is repaired.">
 </figure>
 
 <p>The program keeps 9,000 averages, and tables that say how real images move, bend and change their color. All of this takes 15 MB. Below, each row comes from one average.</p>
@@ -144,28 +144,28 @@ digit = ink(warp(shape, bend))</code></pre>
 <div>
 <p><strong>DDPM refines the image</strong></p>
 <p>Pure noise</p>
-<img src="img/ddpm_step1.webp" width="676" height="132" alt="Five squares of colored noise.">
+<img src="img/ddpm_step1.webp?v=f5e42091" width="676" height="132" alt="Five squares of colored noise.">
 <p>After 70 steps</p>
-<img src="img/ddpm_step2.webp" width="676" height="132" alt="Five squares of noise with a first hint of light and dark.">
+<img src="img/ddpm_step2.webp?v=f15599a0" width="676" height="132" alt="Five squares of noise with a first hint of light and dark.">
 <p>After 80 steps</p>
-<img src="img/ddpm_step3.webp" width="676" height="132" alt="Noisy images with large shapes.">
+<img src="img/ddpm_step3.webp?v=c81ce926" width="676" height="132" alt="Noisy images with large shapes.">
 <p>After 90 steps</p>
-<img src="img/ddpm_step4.webp" width="676" height="132" alt="Images with a little noise.">
+<img src="img/ddpm_step4.webp?v=6a1407c7" width="676" height="132" alt="Images with a little noise.">
 <p>After 100 steps</p>
-<img src="img/ddpm_step5.webp" width="676" height="132" alt="Five clear images.">
+<img src="img/ddpm_step5.webp?v=ba5e2f37" width="676" height="132" alt="Five clear images.">
 </div>
 <div>
 <p><strong>Astra refines the program</strong></p>
 <p>Average, then diffusion</p>
-<img src="img/agent_step1.webp" width="676" height="132" alt="Five noisy images: a car, a ship, a bird, a rider and a truck.">
+<img src="img/agent_step1.webp?v=1e9d6ce7" width="676" height="132" alt="Five noisy images: a car, a ship, a bird, a rider and a truck.">
 <p>Diffusion removed</p>
-<img src="img/agent_step2.webp" width="676" height="132" alt="The same five images without noise, but blurred.">
+<img src="img/agent_step2.webp?v=ff1088ef" width="676" height="132" alt="The same five images without noise, but blurred.">
 <p>Images lined up</p>
-<img src="img/agent_step3.webp" width="676" height="132" alt="The same five images with clear outlines.">
+<img src="img/agent_step3.webp?v=4d036fed" width="676" height="132" alt="The same five images with clear outlines.">
 <p>Detail repaired</p>
-<img src="img/agent_step4.webp" width="676" height="132" alt="The same five images with sharper edges.">
+<img src="img/agent_step4.webp?v=74301d96" width="676" height="132" alt="The same five images with sharper edges.">
 <p>After one hour</p>
-<img src="img/agent_step5.webp" width="676" height="132" alt="A red car, a ship, a bird, a horse and a truck, all clear.">
+<img src="img/agent_step5.webp?v=f26bf49c" width="676" height="132" alt="A red car, a ship, a bird, a horse and a truck, all clear.">
 </div>
 </figure>
 
@@ -177,11 +177,11 @@ digit = ink(warp(shape, bend))</code></pre>
 
 <p>Then we looked inside that program and found a loophole. The agents had lined up all 16 images to one of them, so the average still showed that one image. Here are ten averages from that program. Below each one are the two training images that are most similar to it. The first of the two is almost the average itself.</p>
 
-<figure><img src="img/copies.webp" width="1356" height="416" alt="Ten averages in the top row, two rows of training images below. The first training image is almost the same as the average. The second one shows something else."></figure>
+<figure><img src="img/copies.webp?v=e07c2c47" width="1356" height="416" alt="Ten averages in the top row, two rows of training images below. The first training image is almost the same as the average. The second one shows something else."></figure>
 
 <p>This is storage, and we want generation. What stays the same has to belong to the whole group, so we made this a rule. Here are ten averages from the final program. Now each one is a mix of many images.</p>
 
-<figure><img src="img/averages.webp" width="1356" height="416" alt="Ten averages in the top row, two rows of training images below. Each average looks a little like both training images and is a copy of neither."></figure>
+<figure><img src="img/averages.webp?v=8e5fe19b" width="1356" height="416" alt="Ten averages in the top row, two rows of training images below. Each average looks a little like both training images and is a copy of neither."></figure>
 
 <p>With the new rule, the FID first went up to 20.5. Three and a half hours later it was down to 17.4. The chart names the key steps.</p>
 
@@ -192,8 +192,8 @@ digit = ink(warp(shape, bend))</code></pre>
 <p>We tested the final program once, on 5,000 images that the agents had never seen.</p>
 
 <figure class="two">
-<div><p>Ours: one pass, FID 17.2</p><img src="img/ours.webp" width="732" height="640" alt="56 images from our program"></div>
-<div><p>DDPM: 100 steps, FID 19.1</p><img src="img/ddpm.webp" width="732" height="640" alt="56 images from DDPM"></div>
+<div><p>Ours: one pass, FID 17.2</p><img src="img/ours.webp?v=7c60837a" width="732" height="640" alt="56 images from our program"></div>
+<div><p>DDPM: 100 steps, FID 19.1</p><img src="img/ddpm.webp?v=5be2588a" width="732" height="640" alt="56 images from DDPM"></div>
 </figure>
 
 <p>One pass is also fast. On one CPU core, our program needs 0.03 seconds for an image. DDPM needs 11 seconds for its 100 steps, about 400 times as long.</p>
@@ -228,9 +228,9 @@ digit = ink(warp(shape, bend))</code></pre>
 <p>These are the first images from the best program of each model.</p>
 
 <figure class="three">
-<div><p>Astra: FID 38.3</p><img src="img/agent_astra.webp" width="536" height="536" alt="25 images with clear horses, cars, ships and dogs."></div>
-<div><p>Sol: FID 72.6</p><img src="img/agent_sol.webp" width="536" height="536" alt="25 images. Some cars and horses can be seen, many images are unclear."></div>
-<div><p>Luna: FID 120.0</p><img src="img/agent_luna.webp" width="536" height="536" alt="25 images. All of them are spots of color without a clear object."></div>
+<div><p>Astra: FID 38.3</p><img src="img/agent_astra.webp?v=c28259c9" width="536" height="536" alt="25 images with clear horses, cars, ships and dogs."></div>
+<div><p>Sol: FID 72.6</p><img src="img/agent_sol.webp?v=370d1355" width="536" height="536" alt="25 images. Some cars and horses can be seen, many images are unclear."></div>
+<div><p>Luna: FID 120.0</p><img src="img/agent_luna.webp?v=5d3a5a98" width="536" height="536" alt="25 images. All of them are spots of color without a clear object."></div>
 </figure>
 
 <p>All three models put similar images into groups, and they did this almost equally well: when we put their way of comparing images into the same test program, the FID was 76, 78 and 76. The difference is what they did next.</p>
@@ -247,35 +247,35 @@ digit = ink(warp(shape, bend))</code></pre>
 
 <p>CIFAR-10 images are tiny: 32 × 32 pixels. So we tried 64 × 64 pixels, with 100 classes of ImageNet. Astra agents wrote the programs again. Claude joined the best parts and added one idea: crop each image so that it fits its group better.</p>
 
-<p>The idea is still the same: take 16 similar images, line them up, average them, and change the average at random. After the first round of agents, the FID was 50.4. Seven hours after the start, it is 32.8. In this test, real images get 11.5.</p>
+<p>The idea is still the same: take 16 similar images, line them up, average them, and change the average at random. One step is new: for each class, the program lines up 320 groups and keeps 52 averages that are clear, that show different scenes, and that together look like the real images of the class. After the first round of agents, the FID was 50.4. Nine hours after the start, it is 28.1. In this test, real images get 11.5.</p>
 
 <p>These images come from the best program so far. We chose them from 5,000 images.</p>
 
 <figure><picture>
-<source media="(max-width: 520px)" srcset="img/size64_small.webp" width="734" height="1106">
-<img src="img/size64.webp" width="1464" height="728" alt="32 chosen images with 64 × 64 pixels, among them a parrot, a horse, a burger, a koala, a red car, a geyser, a dog, a starfish and a red panda.">
+<source media="(max-width: 520px)" srcset="img/size64_small.webp?v=a5d61a4e" width="734" height="1106">
+<img src="img/size64.webp?v=c974f10f" width="1464" height="728" alt="32 chosen images with 64 × 64 pixels, among them a parrot, an ambulance, a burger, a dog, a starfish, a car, a red panda, a train, a horse and a geyser.">
 </picture></figure>
 
 <p>Then we made the images larger, step by step. We gave the same program training images of eight classes and changed only the size: 64 × 64, 128 × 128 and 256 × 256 pixels. The first row below is CIFAR-10. The other rows show the same images at three sizes, because we also kept the random numbers. We chose all of these images.</p>
 
 <figure class="ladder">
-<div><p>32 × 32</p><img src="img/ladder32.webp" width="1440" height="75" alt="16 images from the CIFAR-10 program, among them a horse, a car, a frog, a ship, a plane, a cat, a rooster and a deer."></div>
-<div><p>64 × 64</p><img src="img/ladder64.webp" width="1440" height="166" alt="Eight images: a meerkat, a burger, a parrot, a red car, a jellyfish, a minibus, another burger and a silver car."></div>
-<div><p>128 × 128</p><img src="img/ladder128.webp" width="1440" height="348" alt="The meerkat, the burger, the parrot and the red car again, with more detail."></div>
-<div><p>256 × 256</p><picture><source media="(max-width: 600px)" srcset="img/ladder256_small.webp" width="712" height="1440"><img src="img/ladder256.webp" width="1440" height="712" alt="The meerkat and the burger again. The fur and the sesame seeds are clear."></picture></div>
+<div><p>32 × 32</p><img src="img/ladder32.webp?v=e9c0bc53" width="1440" height="75" alt="16 images from the CIFAR-10 program, among them a horse, a car, a frog, a ship, a plane, a cat, a rooster and a deer."></div>
+<div><p>64 × 64</p><img src="img/ladder64.webp?v=6ce6eaf7" width="1440" height="166" alt="Eight images: a blue and white bus, a burger, a parrot, a meerkat, a silver car, a rooster, a jellyfish and a dog."></div>
+<div><p>128 × 128</p><img src="img/ladder128.webp?v=42377618" width="1440" height="348" alt="The bus, the burger, the parrot and the meerkat again, with more detail."></div>
+<div><p>256 × 256</p><picture><source media="(max-width: 600px)" srcset="img/ladder256_small.webp?v=c4c37d69" width="712" height="1440"><img src="img/ladder256.webp?v=1c69bf68" width="1440" height="712" alt="The bus and the burger again. The headlights and the sesame seeds are clear."></picture></div>
 </figure>
 
-<p>At 256 × 256, you can see the fur and the sesame seeds. But this is only a first trial, and many images have errors like these.</p>
+<p>At 256 × 256, you can see the headlights and the sesame seeds. But this is only a first trial, and many images have errors like these.</p>
 
 <figure class="errors">
-<div><p>Two burgers</p><img src="img/error1.webp" width="460" height="460" alt="The left half of one burger and the right half of another burger. The halves do not fit."></div>
-<div><p>Three wheels</p><img src="img/error2.webp" width="460" height="460" alt="A car with double lines and three wheels in a row."></div>
-<div><p>Two halves</p><img src="img/error3.webp" width="460" height="460" alt="Two jellyfish. The water is dark in the left half and light in the right half."></div>
+<div><p>Two burgers</p><img src="img/error1.webp?v=430e8dc9" width="460" height="460" alt="The left half of one burger and the right half of another burger. The halves do not fit."></div>
+<div><p>Extra wheels</p><img src="img/error2.webp?v=5915c8be" width="460" height="460" alt="A yellow car with double lines and four wheels on one side."></div>
+<div><p>Two halves</p><img src="img/error3.webp?v=25af28d6" width="460" height="460" alt="A jellyfish made of two halves. The left half is violet and rough, the right half is blue and smooth."></div>
 </figure>
 
 <p>The program joins parts of two averages, and the parts do not always fit. Lines appear twice when the 16 images do not have the same shape. And sometimes you can still read a word from a single training image, because four of the 16 images count most. A large average also needs more space: 16 times as much as at 64 × 64.</p>
 
-<p>Why do we think that it will work? Where the images agree, the average stays sharp at every size. You can see it in the meerkat and the burger. And an agent can test ideas quickly: at 256 × 256, the program learned the eight classes in less than two minutes, without a GPU, and it makes an image in one to two seconds on one CPU core. At 64 × 64, the programs are still getting better: FID 50.4, 43.8, 37.0, 35.5 and now 32.8.</p>
+<p>Why do we think that it will work? Where the images agree, the average stays sharp at every size. You can see it in the bus and the burger. And an agent can test ideas quickly: at 256 × 256, the program learned the eight classes in less than three minutes, without a GPU, and it makes an image in about one second on one CPU core. At 64 × 64, the programs are still getting better: FID 50.4, 43.8, 37.0, 35.5, 32.8 and now 28.1.</p>
 
 <h2 id="end">What we learned</h2>
 
