@@ -277,7 +277,7 @@ digit = ink(warp(shape, bend))</code></pre>
 
 <p>The program joins parts of two averages, and the parts do not always fit. Lines appear twice when the 16 images do not have the same shape. And sometimes you can still read a word from a single training image, because four of the 16 images count most. A large average also needs more space: 7 times as much as at 64 × 64.</p>
 
-<p>Why do we think that it will work? Where the images agree, the average stays sharp at every size. You can see it in the dog and the burger. And an agent can test ideas quickly: at 256 × 256, the program learned the eight classes in about seven minutes, without a GPU, and it makes an image in about half a second on one CPU core. At 64 × 64, the programs are still getting better: FID 50.4, 43.8, 37.0, 35.5, 32.8, 28.1, 27.5 and now 26.1.</p>
+<p>Why do we think that it will work? Where the images agree, the average stays sharp at every size. You can see it in the dog and the burger. And an agent can test ideas quickly: at 256 × 256, the program learned the eight classes in about seven minutes, without a GPU, and it makes an image in about 0.6 seconds on one CPU core. At 64 × 64, the programs are still getting better: FID 50.4, 43.8, 37.0, 35.5, 32.8, 28.1, 27.5 and now 26.1.</p>
 
 <h2 id="end">What we learned</h2>
 
